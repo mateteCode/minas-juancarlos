@@ -4,13 +4,16 @@ enum State {RUN, ATTACK}
 
 @onready var sprite_animation = $AnimatedSprite2D
 @onready var player = $"../Player"
+@onready var area_attack = $AreaAttack
 
 @export var move_speed := 50
 @export var attack_damage := 10
-@export var attack_range := 25.0
+@export var attack_delay := 5
 
-var current_state = State.RUN
-var move_direction = Vector2.ZERO
+var current_state := State.RUN
+var move_direction := Vector2.ZERO
+var is_player_in_attack_range := false
+var last_attack_time := 0.0 
 
 func change_state(new_state):
 	current_state = new_state
@@ -22,10 +25,9 @@ func change_state(new_state):
 
 func handle_run_state(delta):
 	if player:
-		if position.distance_to(player.position) <= attack_range:
-			change_state(State.ATTACK)
-		else:
-			update_enemy_visuals()
+		if is_player_in_attack_range and Time.get_ticks_msec() > last_attack_time + (attack_delay * 1000):
+			attack()
+		update_enemy_visuals()
 	
 func handle_attack_state(delta):
 	if player:
@@ -35,6 +37,7 @@ func update_enemy_visuals():
 	move_direction = (player.position - position).normalized()
 	if move_direction.x:
 		sprite_animation.flip_h = move_direction.x < 0
+		area_attack.scale.x = -1 if move_direction.x < 0 else 1
 	
 func _process(delta):
 	match current_state:
@@ -55,4 +58,16 @@ func attack():
 
 func _on_animated_sprite_2d_animation_finished():
 	if current_state == State.ATTACK:
+		last_attack_time = Time.get_ticks_msec()
+		if is_player_in_attack_range:
+			print("Le hice daño al player")
 		change_state(State.RUN)
+
+# El player entra en la zona de ataque
+func _on_area_attack_body_entered(body):
+	if body is Player:
+		is_player_in_attack_range = true
+		attack()
+
+func _on_area_attack_body_exited(body):
+	is_player_in_attack_range = false
