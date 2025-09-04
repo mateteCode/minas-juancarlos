@@ -5,6 +5,7 @@ enum State {RUN, ATTACK}
 @onready var sprite_animation = $AnimatedSprite2D
 @onready var player = $"../Player"
 @onready var area_attack = $AreaAttack
+@onready var health_component = $Components/HealthComponent
 
 @export var move_speed := 50
 @export var attack_damage := 10
@@ -13,7 +14,10 @@ enum State {RUN, ATTACK}
 var current_state := State.RUN
 var move_direction := Vector2.ZERO
 var is_player_in_attack_range := false
-var last_attack_time := 0.0 
+var last_attack_time := 0.0
+
+func _ready():
+	health_component.death.connect(on_death)
 
 func change_state(new_state):
 	current_state = new_state
@@ -60,7 +64,7 @@ func _on_animated_sprite_2d_animation_finished():
 	if current_state == State.ATTACK:
 		last_attack_time = Time.get_ticks_msec()
 		if is_player_in_attack_range:
-			print("Le hice daño al player")
+			player.health_component.receive_damage(attack_damage)
 		change_state(State.RUN)
 
 # El player entra en la zona de ataque
@@ -71,3 +75,6 @@ func _on_area_attack_body_entered(body):
 
 func _on_area_attack_body_exited(body):
 	is_player_in_attack_range = false
+
+func on_death():
+	queue_free()

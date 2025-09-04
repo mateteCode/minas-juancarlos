@@ -3,12 +3,18 @@ class_name Player extends CharacterBody2D
 enum State {IDLE, RUN, ATTACK}
 
 @onready var sprite_animation = $AnimatedSprite2D
+@onready var area_attack = $AreaAttack
+@onready var health_component = $Components/HealthComponent
 
 @export var move_speed := 100
 @export var attack_damage := 50
 
-var current_state = State.IDLE
-var move_direction = Vector2.ZERO
+var current_state := State.IDLE
+var move_direction := Vector2.ZERO
+var enemies_in_range := []
+
+func _ready():
+	health_component.death.connect(on_death)
 
 func change_state(new_state):
 	current_state = new_state
@@ -29,6 +35,7 @@ func handle_run_state(delta):
 	move_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	if move_direction:
 		sprite_animation.flip_h = move_direction.x < 0
+		area_attack.scale.x = -1 if move_direction.x < 0 else 1
 	else:
 		change_state(State.IDLE)
 	
@@ -62,4 +69,26 @@ func attack():
 
 func _on_animated_sprite_2d_animation_finished():
 	if current_state == State.ATTACK:
+		deal_damage_to_enemies()
 		change_state(State.IDLE)
+
+func deal_damage_to_enemies():
+	if enemies_in_range.size() > 0:
+		print("dañar a ", enemies_in_range.size(), " enemigos. Cada uno recibe ", attack_damage / enemies_in_range.size(), " de daño")
+		var damage_amount = attack_damage / enemies_in_range.size()
+		for enemy in enemies_in_range:
+			if is_instance_valid(enemy):
+				enemy.health_component.receive_damage(damage_amount)
+		
+
+func _on_area_attack_body_entered(body):
+	if body is Enemy:
+		enemies_in_range.append(body)
+
+func _on_area_attack_body_exited(body):
+	if body is Enemy:
+		enemies_in_range.erase(body)
+		
+func on_death():
+	print("GAME OVER!")
+	get_tree().paused = true
