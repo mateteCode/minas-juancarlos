@@ -7,21 +7,43 @@ enum State {IDLE, RUN, ATTACK}
 @export var move_speed := 100
 @export var attack_damage := 50
 
-var is_attack := false
 var current_state = State.IDLE
 var move_direction = Vector2.ZERO
 
+func change_state(new_state):
+	current_state = new_state
+	match current_state:
+		State.IDLE:
+			sprite_animation.play("idle")
+		State.RUN:
+			sprite_animation.play("run")
+		State.ATTACK:
+			sprite_animation.play("attack")	
+
+func handle_idle_state(delta):
+	move_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if move_direction:
+		change_state(State.RUN)
+		
+func handle_run_state(delta):
+	move_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if move_direction:
+		sprite_animation.flip_h = move_direction.x < 0
+	else:
+		change_state(State.IDLE)
+	
+func handle_attack_state(delta):
+	pass
+
 # Lectura del input para el movimiento
 func _process(delta):
-	if !is_attack:
-		move_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		if move_direction:
-			if sprite_animation.animation != "run":
-				sprite_animation.play("run")
-			if move_direction.x:
-				sprite_animation.flip_h = move_direction.x < 0
-		elif sprite_animation.animation != "idle":
-			sprite_animation.play("idle")
+	match current_state:
+		State.IDLE:
+			handle_idle_state(delta)
+		State.RUN:
+			handle_run_state(delta)
+		State.ATTACK:
+			handle_attack_state(delta)
 	
 # Lectura del click izquierdo del mouse
 func _input(event : InputEvent) -> void:
@@ -29,17 +51,15 @@ func _input(event : InputEvent) -> void:
 		attack()
 		
 func _physics_process(delta):
-	if !is_attack and move_direction:
-		velocity = move_direction * move_speed
-	else:
+	if current_state == State.ATTACK:
 		velocity = velocity.move_toward(Vector2.ZERO, move_speed)
+	else:
+		velocity = move_direction * move_speed
 	move_and_slide()
 		
 func attack():
-	sprite_animation.play("attack")
-	is_attack = true
+	change_state(State.ATTACK)
 
 func _on_animated_sprite_2d_animation_finished():
-	if sprite_animation.animation == "attack":
-		is_attack = false
-	# sprite_animation.play("idle")
+	if current_state == State.ATTACK:
+		change_state(State.IDLE)
