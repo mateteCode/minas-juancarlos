@@ -15,6 +15,7 @@ var enemies_in_range := []
 
 func _ready():
 	health_component.death.connect(on_death)
+	update_collision_layer_mask("out")
 
 func change_state(new_state):
 	current_state = new_state
@@ -92,3 +93,18 @@ func _on_area_attack_body_exited(body):
 func on_death():
 	print("GAME OVER!")
 	get_tree().paused = true
+	
+func update_collision_layer_mask(type: String):
+	if type == "in":
+		set_collision_layer_value(1, false)
+		set_collision_layer_value(2, true)
+		
+		set_collision_mask_value(1, false)
+		set_collision_mask_value(2, true)
+	elif type == "out":
+		set_collision_layer_value(1, true)
+		set_collision_layer_value(2, false)
+		
+		set_collision_mask_value(1, true)
+		set_collision_mask_value(2, false)
+		

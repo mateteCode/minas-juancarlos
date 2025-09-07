@@ -8,7 +8,7 @@ const ENEMY = preload("res://scenes/enemy.tscn")
 func _ready():
 	timer_spawn_enemy.timeout.connect(spawn_enemy)
 	timer_spawn_enemy.wait_time = time_second_spawn_enemy
-	timer_spawn_enemy.start()
+	#timer_spawn_enemy.start()
 	
 func spawn_enemy():
 	var enemy = ENEMY.instantiate()
@@ -19,4 +19,3 @@ func spawn_enemy():
 	
 	enemy.position = spawn_offset + player.position
 	add_child(enemy)
-	
