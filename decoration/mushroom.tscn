@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://t4hpel68a65l"]
+
+[ext_resource type="PackedScene" uid="uid://bbaq0rdj4tmlq" path="res://decoration/decoration_component.tscn" id="1_p75bf"]
+
+[node name="Mushroom" instance=ExtResource("1_p75bf")]
+_textures_list = Array[String](["res://art/Tiny Swords (Update 010)/Deco/01.png", "res://art/Tiny Swords (Update 010)/Deco/02.png", "res://art/Tiny Swords (Update 010)/Deco/03.png"])

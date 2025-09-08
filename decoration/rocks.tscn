@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b225itkifo22f"]
+
+[ext_resource type="PackedScene" uid="uid://bbaq0rdj4tmlq" path="res://decoration/decoration_component.tscn" id="1_eqanv"]
+
+[node name="Rocks" instance=ExtResource("1_eqanv")]
+_textures_list = Array[String](["res://art/Tiny Swords (Update 010)/Deco/04.png", "res://art/Tiny Swords (Update 010)/Deco/05.png", "res://art/Tiny Swords (Update 010)/Deco/06.png"])

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c6u4nshm5vcv2"]
+
+[ext_resource type="PackedScene" uid="uid://bbaq0rdj4tmlq" path="res://decoration/decoration_component.tscn" id="1_0ycdb"]
+
+[node name="SmallGrass" instance=ExtResource("1_0ycdb")]
+_textures_list = Array[String](["res://art/Tiny Swords (Update 010)/Deco/10.png", "res://art/Tiny Swords (Update 010)/Deco/11.png"])

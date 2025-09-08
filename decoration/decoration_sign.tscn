@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://qel52aka6aqg"]
+
+[ext_resource type="PackedScene" uid="uid://bbaq0rdj4tmlq" path="res://decoration/decoration_component.tscn" id="1_k1jn4"]
+[ext_resource type="Script" uid="uid://bnxp7k1y0qa07" path="res://decoration/decoration_sign.gd" id="2_j7foj"]
+
+[node name="DecorationSign" instance=ExtResource("1_k1jn4")]
+script = ExtResource("2_j7foj")
+_textures_list = Array[String](["res://art/Tiny Swords (Update 010)/Deco/16.png", "res://art/Tiny Swords (Update 010)/Deco/17.png", "res://art/Tiny Swords (Update 010)/Deco/18.png"])
+
+[node name="Texture1" parent="." index="0"]
+position = Vector2(32, 0)
+
+[node name="Texture2" parent="." index="1"]
+visible = false
+
+[node name="Texture3" parent="." index="2"]
+visible = false

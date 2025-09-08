@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://bcotjrv80b5tl"]
+[gd_scene load_steps=21 format=4 uid="uid://bcotjrv80b5tl"]
 
 [ext_resource type="PackedScene" uid="uid://7kp02km1n8k0" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://c20ibvl4fml26" path="res://scripts/world.gd" id="1_rwgxs"]
@@ -7,6 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://bhao00rqjwv5t" path="res://art/Tiny Swords (Update 010)/Terrain/Bridge/Bridge_All.png" id="4_71j4m"]
 [ext_resource type="Script" uid="uid://cul11otexp71o" path="res://scripts/bridge.gd" id="5_i7141"]
 [ext_resource type="Script" uid="uid://bxi1qxxn54xpp" path="res://interactables/ladder_area.gd" id="7_i7141"]
+[ext_resource type="PackedScene" uid="uid://t4hpel68a65l" path="res://decoration/mushroom.tscn" id="8_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://b225itkifo22f" path="res://decoration/rocks.tscn" id="8_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://cko27hg4gk84a" path="res://decoration/bushes.tscn" id="9_jhx03"]
+[ext_resource type="PackedScene" uid="uid://cw0n4yfcsr5ru" path="res://decoration/bones.tscn" id="10_o8fc1"]
+[ext_resource type="PackedScene" uid="uid://dxfk1ghpir3js" path="res://decoration/pumpkins.tscn" id="11_xo05s"]
+[ext_resource type="PackedScene" uid="uid://c6u4nshm5vcv2" path="res://decoration/small_grass.tscn" id="12_dss4m"]
+[ext_resource type="PackedScene" uid="uid://qel52aka6aqg" path="res://decoration/decoration_sign.tscn" id="13_o8fc1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k0juu"]
 texture = ExtResource("3_4wyf3")
@@ -292,12 +299,60 @@ script = ExtResource("7_i7141")
 position = Vector2(4.5, -8)
 shape = SubResource("RectangleShape2D_7r4gi")
 
-[node name="Player" parent="." instance=ExtResource("1_nnsk1")]
+[node name="TimerSpawnEnemy" type="Timer" parent="."]
+
+[node name="Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objects" instance=ExtResource("1_nnsk1")]
 position = Vector2(1112, 581)
 collision_layer = 9
 collision_mask = 9
 
-[node name="TimerSpawnEnemy" type="Timer" parent="."]
+[node name="Decorations" type="Node2D" parent="Objects"]
+y_sort_enabled = true
+
+[node name="Mushroom" parent="Objects/Decorations" instance=ExtResource("8_4mrxx")]
+position = Vector2(512, 192)
+
+[node name="Mushroom2" parent="Objects/Decorations" instance=ExtResource("8_4mrxx")]
+position = Vector2(384, 128)
+
+[node name="Mushroom3" parent="Objects/Decorations" instance=ExtResource("8_4mrxx")]
+position = Vector2(832, 256)
+
+[node name="Mushroom4" parent="Objects/Decorations" instance=ExtResource("8_4mrxx")]
+position = Vector2(832, 384)
+
+[node name="Mushroom5" parent="Objects/Decorations" instance=ExtResource("8_4mrxx")]
+position = Vector2(1088, 384)
+
+[node name="Rocks" parent="Objects/Decorations" instance=ExtResource("8_7r4gi")]
+position = Vector2(256, 384)
+
+[node name="Rocks2" parent="Objects/Decorations" instance=ExtResource("8_7r4gi")]
+position = Vector2(1280, 448)
+
+[node name="Bushes" parent="Objects/Decorations" instance=ExtResource("9_jhx03")]
+position = Vector2(1856, 512)
+
+[node name="Bushes2" parent="Objects/Decorations" instance=ExtResource("9_jhx03")]
+position = Vector2(2048, 192)
+
+[node name="Bushes3" parent="Objects/Decorations" instance=ExtResource("9_jhx03")]
+position = Vector2(2304, 256)
+
+[node name="Bones" parent="Objects/Decorations" instance=ExtResource("10_o8fc1")]
+position = Vector2(960, 640)
+
+[node name="Pumpkins" parent="Objects/Decorations" instance=ExtResource("11_xo05s")]
+position = Vector2(2240, 128)
+
+[node name="SmallGrass" parent="Objects/Decorations" instance=ExtResource("12_dss4m")]
+position = Vector2(768, 384)
+
+[node name="DecorationSign" parent="Objects/Decorations" instance=ExtResource("13_o8fc1")]
+position = Vector2(384, 384)
 
 [connection signal="body_entered" from="BridgeManager/Bridge/BridgeArea" to="BridgeManager/Bridge" method="_on_body_entered"]
 [connection signal="body_exited" from="BridgeManager/Bridge/BridgeArea" to="BridgeManager/Bridge" method="_on_body_exited"]

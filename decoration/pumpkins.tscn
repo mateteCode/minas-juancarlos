@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dxfk1ghpir3js"]
+
+[ext_resource type="PackedScene" uid="uid://bbaq0rdj4tmlq" path="res://decoration/decoration_component.tscn" id="1_6fcst"]
+
+[node name="Pumpkins" instance=ExtResource("1_6fcst")]
+_textures_list = Array[String](["C:/Users/Matias/Documents/verdu-defense/art/Tiny Swords (Update 010)/Deco/12.png", "C:/Users/Matias/Documents/verdu-defense/art/Tiny Swords (Update 010)/Deco/13.png"])

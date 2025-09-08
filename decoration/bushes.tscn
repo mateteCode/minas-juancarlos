@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cko27hg4gk84a"]
+
+[ext_resource type="PackedScene" uid="uid://bbaq0rdj4tmlq" path="res://decoration/decoration_component.tscn" id="1_ssfy0"]
+
+[node name="Bushes" instance=ExtResource("1_ssfy0")]
+_textures_list = Array[String](["C:/Users/Matias/Documents/verdu-defense/art/Tiny Swords (Update 010)/Deco/07.png", "C:/Users/Matias/Documents/verdu-defense/art/Tiny Swords (Update 010)/Deco/08.png", "C:/Users/Matias/Documents/verdu-defense/art/Tiny Swords (Update 010)/Deco/09.png"])
