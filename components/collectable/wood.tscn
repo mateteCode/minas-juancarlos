@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3 uid="uid://6ur2i702hg67"]
+
+[ext_resource type="PackedScene" uid="uid://bdyum6cvfigon" path="res://components/collectable/collectable_component.tscn" id="1_62ryu"]
+[ext_resource type="Texture2D" uid="uid://dr3i0qson0nk7" path="res://art/Tiny Swords (Update 010)/Resources/Resources/W_Spawn.png" id="2_6pwvh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5eq17"]
+atlas = ExtResource("2_6pwvh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aga2k"]
+atlas = ExtResource("2_6pwvh")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14vug"]
+atlas = ExtResource("2_6pwvh")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yraia"]
+atlas = ExtResource("2_6pwvh")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0jrkk"]
+atlas = ExtResource("2_6pwvh")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rbs6"]
+atlas = ExtResource("2_6pwvh")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivnuc"]
+atlas = ExtResource("2_6pwvh")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a0nao"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5eq17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aga2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14vug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yraia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0jrkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rbs6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivnuc")
+}],
+"loop": false,
+"name": &"spawn",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6pwvh"]
+radius = 32.0
+
+[node name="Wood" instance=ExtResource("1_62ryu")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_a0nao")
+animation = &"spawn"
+autoplay = "spawn"
+frame_progress = 0.924286
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1"]
+shape = SubResource("CircleShape2D_6pwvh")

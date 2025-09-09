@@ -12,6 +12,7 @@ enum State {IDLE, RUN, ATTACK}
 var current_state := State.IDLE
 var move_direction := Vector2.ZERO
 var enemies_in_range := []
+var damageable_in_range := []
 
 func _ready():
 	health_component.death.connect(on_death)
@@ -80,15 +81,28 @@ func deal_damage_to_enemies():
 		for enemy in enemies_in_range:
 			if is_instance_valid(enemy):
 				enemy.health_component.receive_damage(damage_amount)
+	if damageable_in_range.size() > 0:
+		for damageable in damageable_in_range:
+			if is_instance_valid(damageable):
+				damageable.receive_damage(attack_damage)
+			else:
+				damageable_in_range.erase(damageable)
+				print("se borra componente damageable porque no es valido")
 		
 
 func _on_area_attack_body_entered(body):
 	if body is Enemy:
 		enemies_in_range.append(body)
+	var damageable = body.find_child("HealthComponent")
+	if damageable:
+		damageable_in_range.append(damageable)
 
 func _on_area_attack_body_exited(body):
 	if body is Enemy:
 		enemies_in_range.erase(body)
+	var damageable = body.find_child("HealthComponent")
+	if damageable:
+		damageable_in_range.erase(damageable)
 		
 func on_death():
 	print("GAME OVER!")

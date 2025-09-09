@@ -1,0 +1,94 @@
+[gd_scene load_steps=13 format=3 uid="uid://3mfji1cvfy6j"]
+
+[ext_resource type="Script" uid="uid://cyvmq8llqw5wv" path="res://interactables/tree.gd" id="1_7a32u"]
+[ext_resource type="Texture2D" uid="uid://6jvsvsjik0uy" path="res://art/Tiny Swords (Update 010)/Resources/Trees/Tree.png" id="1_pkab4"]
+[ext_resource type="PackedScene" uid="uid://dkbylfcjjtcyo" path="res://components/health_component.tscn" id="3_2b43a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1amkg"]
+atlas = ExtResource("1_pkab4")
+region = Rect2(0, 384, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rat5g"]
+atlas = ExtResource("1_pkab4")
+region = Rect2(0, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7a32u"]
+atlas = ExtResource("1_pkab4")
+region = Rect2(192, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2b43a"]
+atlas = ExtResource("1_pkab4")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0p7yp"]
+atlas = ExtResource("1_pkab4")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5252"]
+atlas = ExtResource("1_pkab4")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7sbd"]
+atlas = ExtResource("1_pkab4")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ekuma"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1amkg")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rat5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7a32u")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2b43a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0p7yp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5252")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7sbd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mvu86"]
+size = Vector2(64, 64)
+
+[node name="Tree" type="StaticBody2D"]
+script = ExtResource("1_7a32u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(32, -32)
+sprite_frames = SubResource("SpriteFrames_ekuma")
+animation = &"hit"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_mvu86")
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_2b43a")]
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="death" from="HealthComponent" to="." method="on_death"]
+[connection signal="hit" from="HealthComponent" to="." method="on_hit"]

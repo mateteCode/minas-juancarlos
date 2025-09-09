@@ -5,6 +5,7 @@ class_name HealthComponent extends Node2D
 @export var max_health := 100
 
 signal death
+signal hit
 
 func _ready():
 	update_health_bar()
@@ -18,6 +19,8 @@ func receive_damage(amount: int):
 	update_health_bar()
 	if current_health <= 0:
 		on_death()
+	else:
+		on_hurt()
 
 func apply_health(amount: int):
 	current_health = clamp(current_health + amount, 0, max_health)
@@ -25,3 +28,9 @@ func apply_health(amount: int):
 
 func on_death():
 	death.emit()
+	
+func on_hurt():
+	hit.emit()
+	
+func destroy():
+	queue_free()

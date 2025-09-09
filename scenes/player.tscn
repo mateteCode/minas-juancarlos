@@ -1,8 +1,9 @@
-[gd_scene load_steps=25 format=3 uid="uid://7kp02km1n8k0"]
+[gd_scene load_steps=26 format=3 uid="uid://7kp02km1n8k0"]
 
 [ext_resource type="Texture2D" uid="uid://o6achp0t4mhf" path="res://art/Tiny Swords (Update 010)/Factions/Knights/Troops/Warrior/Blue/Warrior_Blue.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://oxcpl4c22sj3" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://dkbylfcjjtcyo" path="res://components/health_component.tscn" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://wms84uigw26y" path="res://components/inventory.tscn" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -189,6 +190,8 @@ value = 65.0
 show_percentage = false
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Inventory" parent="." instance=ExtResource("4_dqkch")]
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AreaAttack" to="." method="_on_area_attack_body_entered"]
