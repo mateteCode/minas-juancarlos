@@ -266,6 +266,7 @@ offset_bottom = 643.0
 text = "MAIN MENU"
 
 [node name="Label" type="Label" parent="."]
+layout_mode = 0
 offset_left = 393.0
 offset_top = 142.0
 offset_right = 874.0
