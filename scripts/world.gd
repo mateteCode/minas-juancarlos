@@ -9,7 +9,6 @@ func _ready():
 	timer_spawn_enemy.timeout.connect(spawn_enemy)
 	timer_spawn_enemy.wait_time = time_second_spawn_enemy
 	#timer_spawn_enemy.start()
-	Audio.play_music("main_theme")
 	
 func spawn_enemy():
 	var enemy = ENEMY.instantiate()

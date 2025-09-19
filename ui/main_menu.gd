@@ -1,5 +1,8 @@
 extends Control
 
+func _ready():
+	Audio.play_music("main_theme")
+
 func _on_new_game_pressed():
 	get_tree().change_scene_to_file("res://scenes/world.tscn")
 	

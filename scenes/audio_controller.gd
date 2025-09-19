@@ -16,6 +16,8 @@ var sfx_volume = 0.8
 # @export var music_paths: Dictionary
 # @export var sfx_paths: Dictionary
 
+var current_music_name_is_playing : String
+
 func _ready():
 	# Carga los archivos de audio al inicio del juego.
 	# Ajusta las rutas según tu proyecto.
@@ -35,10 +37,14 @@ func load_audio_files():
 
 ### Funciones de Música ###
 func play_music(music_name: String):
+	if music_player.playing and music_name == current_music_name_is_playing:
+		print("Ya se está reproduciendo la misma música")
+		return
 	if music_dict.has(music_name):
 		music_player.stream = music_dict[music_name]
 		music_player.stream
 		music_player.play()
+		current_music_name_is_playing = music_name
 	else:
 		print("Música no encontrada: " + music_name)
 
