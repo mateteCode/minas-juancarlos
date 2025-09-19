@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbv7calsgd4qk"]
+
+[ext_resource type="Script" uid="uid://cyh24ms61ln1q" path="res://ui/ui_button.gd" id="1_3tkkc"]
+[ext_resource type="Texture2D" uid="uid://cay3y0ptboyl1" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Blue_3Slides.png" id="1_dya6m"]
+[ext_resource type="Texture2D" uid="uid://kqjp41dn3bv0" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Blue_3Slides_Pressed.png" id="2_0dsdp"]
+[ext_resource type="Texture2D" uid="uid://bjn0vaheq0qvx" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Hover_3Slides.png" id="3_btlqa"]
+[ext_resource type="Texture2D" uid="uid://c27l23ykdatgg" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Disable_3Slides.png" id="4_qn0et"]
+[ext_resource type="FontFile" uid="uid://dh3nl3ap30ugq" path="res://art/fonts/BLKCHCRY.TTF" id="6_34li4"]
+
+[node name="UIButton" type="TextureButton"]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_dya6m")
+texture_pressed = ExtResource("2_0dsdp")
+texture_hover = ExtResource("3_btlqa")
+texture_disabled = ExtResource("4_qn0et")
+script = ExtResource("1_3tkkc")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CenterContainer"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_34li4")
+theme_override_font_sizes/font_size = 18
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]

@@ -5,6 +5,8 @@ enum State {IDLE, RUN, ATTACK}
 @onready var sprite_animation = $AnimatedSprite2D
 @onready var area_attack = $AreaAttack
 @onready var health_component = $Components/HealthComponent
+@onready var win = $Camera2D/Win
+
 
 @export var move_speed := 100
 @export var attack_damage := 50
@@ -106,7 +108,7 @@ func _on_area_attack_body_exited(body):
 		
 func on_death():
 	print("GAME OVER!")
-	get_tree().paused = true
+	$Camera2D/GameOver.apply_show()
 	
 func update_collision_layer_mask(type: String):
 	if type == "in":

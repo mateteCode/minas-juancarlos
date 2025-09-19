@@ -1,10 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://bdyum6cvfigon"]
+[gd_scene load_steps=3 format=3 uid="uid://bdyum6cvfigon"]
 
 [ext_resource type="Script" uid="uid://bilfp6r0fa2j5" path="res://components/collectable/collectable_component.gd" id="1_01xtj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kse36"]
+radius = 32.0
 
 [node name="CollectableComponent" type="Area2D"]
 script = ExtResource("1_01xtj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_kse36")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

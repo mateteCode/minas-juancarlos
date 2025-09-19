@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://6ur2i702hg67"]
+[gd_scene load_steps=11 format=3 uid="uid://6ur2i702hg67"]
 
 [ext_resource type="PackedScene" uid="uid://bdyum6cvfigon" path="res://components/collectable/collectable_component.tscn" id="1_62ryu"]
 [ext_resource type="Texture2D" uid="uid://dr3i0qson0nk7" path="res://art/Tiny Swords (Update 010)/Resources/Resources/W_Spawn.png" id="2_6pwvh"]
@@ -60,16 +60,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6pwvh"]
-radius = 32.0
-
 [node name="Wood" instance=ExtResource("1_62ryu")]
+item_name = "wood"
+item_texture = "res://art/Tiny Swords (Update 010)/Resources/Resources/W_Idle.png"
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_a0nao")
 animation = &"spawn"
 autoplay = "spawn"
 frame_progress = 0.924286
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="1"]
-shape = SubResource("CircleShape2D_6pwvh")

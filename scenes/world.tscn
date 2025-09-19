@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://bcotjrv80b5tl"]
+[gd_scene load_steps=27 format=4 uid="uid://bcotjrv80b5tl"]
 
 [ext_resource type="PackedScene" uid="uid://7kp02km1n8k0" path="res://scenes/player.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://c20ibvl4fml26" path="res://scripts/world.gd" id="1_rwgxs"]
@@ -15,6 +15,11 @@
 [ext_resource type="PackedScene" uid="uid://c6u4nshm5vcv2" path="res://decoration/small_grass.tscn" id="12_dss4m"]
 [ext_resource type="PackedScene" uid="uid://qel52aka6aqg" path="res://decoration/decoration_sign.tscn" id="13_o8fc1"]
 [ext_resource type="PackedScene" uid="uid://3mfji1cvfy6j" path="res://interactables/tree.tscn" id="15_xo05s"]
+[ext_resource type="PackedScene" uid="uid://dlle7ff1ec3tp" path="res://interactables/sheep.tscn" id="16_dss4m"]
+[ext_resource type="PackedScene" uid="uid://bv46wvo6apqjp" path="res://interactables/gold_mine.tscn" id="17_7t5mc"]
+[ext_resource type="PackedScene" uid="uid://cd7123p7i1arp" path="res://components/collectable/gold.tscn" id="18_lakw3"]
+[ext_resource type="PackedScene" uid="uid://bjtercbt5r6cp" path="res://scenes/enemy.tscn" id="19_pm21f"]
+[ext_resource type="Script" uid="uid://bj1x5ni7hscyk" path="res://scenes/game_manager.gd" id="20_2lf6f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k0juu"]
 texture = ExtResource("3_4wyf3")
@@ -359,7 +364,118 @@ position = Vector2(384, 384)
 y_sort_enabled = true
 
 [node name="Tree" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
-position = Vector2(1216, 512)
+position = Vector2(576, -192)
+
+[node name="Tree2" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(704, -256)
+
+[node name="Tree3" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(832, -192)
+
+[node name="Tree4" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(960, -256)
+
+[node name="Tree5" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(1088, -192)
+
+[node name="Tree6" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(512, -128)
+
+[node name="Tree7" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(960, -128)
+
+[node name="Tree8" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(2021, -74)
+
+[node name="Tree9" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(2068, -239)
+
+[node name="Tree10" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(2195, -324)
+
+[node name="Tree11" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(2309, -310)
+
+[node name="Tree12" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(2198, -204)
+
+[node name="Tree13" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(2380, -213)
+
+[node name="Tree14" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(2513, -300)
+
+[node name="Tree15" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(2364, -55)
+
+[node name="Tree16" parent="Objects/Interactables" instance=ExtResource("15_xo05s")]
+position = Vector2(1916, 101)
+
+[node name="Sheep" parent="Objects/Interactables" instance=ExtResource("16_dss4m")]
+position = Vector2(1024, 0)
+
+[node name="GoldMine" parent="Objects/Interactables" instance=ExtResource("17_7t5mc")]
+position = Vector2(704, 64)
+
+[node name="Gold" parent="Objects/Interactables" instance=ExtResource("18_lakw3")]
+position = Vector2(1274, 163)
+
+[node name="Gold2" parent="Objects/Interactables" instance=ExtResource("18_lakw3")]
+position = Vector2(972, -351)
+
+[node name="Gold3" parent="Objects/Interactables" instance=ExtResource("18_lakw3")]
+position = Vector2(2200, -351)
+
+[node name="Gold4" parent="Objects/Interactables" instance=ExtResource("18_lakw3")]
+position = Vector2(2328, -412)
+
+[node name="Gold5" parent="Objects/Interactables" instance=ExtResource("18_lakw3")]
+position = Vector2(2538, -349)
+
+[node name="Enemies" type="Node" parent="Objects"]
+
+[node name="Enemy" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(487, 452)
+detection_range = 150
+
+[node name="Enemy2" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(1325, -15)
+detection_range = 150
+
+[node name="Enemy3" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(687, -106)
+detection_range = 150
+
+[node name="Enemy4" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(1912, 265)
+detection_range = 150
+
+[node name="Enemy5" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(2466, 452)
+detection_range = 150
+
+[node name="Enemy6" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(2150, -56)
+detection_range = 150
+
+[node name="Enemy7" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(2388, 71)
+detection_range = 150
+
+[node name="Enemy8" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(2107, -397)
+detection_range = 150
+
+[node name="Enemy9" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(2626, -20)
+detection_range = 150
+
+[node name="Enemy10" parent="Objects/Enemies" instance=ExtResource("19_pm21f")]
+position = Vector2(2612, -395)
+detection_range = 150
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("20_2lf6f")
 
 [connection signal="body_entered" from="BridgeManager/Bridge/BridgeArea" to="BridgeManager/Bridge" method="_on_body_entered"]
 [connection signal="body_exited" from="BridgeManager/Bridge/BridgeArea" to="BridgeManager/Bridge" method="_on_body_exited"]

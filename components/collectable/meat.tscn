@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3 uid="uid://cj37ux73gw6gg"]
+
+[ext_resource type="PackedScene" uid="uid://bdyum6cvfigon" path="res://components/collectable/collectable_component.tscn" id="1_42b3x"]
+[ext_resource type="Texture2D" uid="uid://cwxtw24ooo1h6" path="res://art/Tiny Swords (Update 010)/Resources/Resources/M_Spawn.png" id="2_tnnux"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4co6"]
+atlas = ExtResource("2_tnnux")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3b3p"]
+atlas = ExtResource("2_tnnux")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_np8v1"]
+atlas = ExtResource("2_tnnux")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nf3d"]
+atlas = ExtResource("2_tnnux")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhi2c"]
+atlas = ExtResource("2_tnnux")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dl1w"]
+atlas = ExtResource("2_tnnux")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwb5d"]
+atlas = ExtResource("2_tnnux")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tnnux"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4co6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3b3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_np8v1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4nf3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhi2c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dl1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwb5d")
+}],
+"loop": false,
+"name": &"spawn",
+"speed": 5.0
+}]
+
+[node name="Meat" instance=ExtResource("1_42b3x")]
+item_name = "meat"
+item_texture = "res://art/Tiny Swords (Update 010)/Resources/Resources/M_Idle.png"
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_tnnux")
+animation = &"spawn"
+autoplay = "spawn"

@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://bv46wvo6apqjp"]
+
+[ext_resource type="Texture2D" uid="uid://bysvt0724iee3" path="res://art/Tiny Swords (Update 010)/Resources/Gold Mine/GoldMine_Destroyed.png" id="1_4mt2t"]
+[ext_resource type="Script" uid="uid://b3k7gmu1ryfmc" path="res://interactables/gold_mine.gd" id="1_kcdxu"]
+[ext_resource type="PackedScene" uid="uid://dhrubvdlvy4e8" path="res://components/spawners/simple_spawner.tscn" id="3_j53ax"]
+[ext_resource type="PackedScene" uid="uid://cd7123p7i1arp" path="res://components/collectable/gold.tscn" id="4_j53ax"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcdxu"]
+size = Vector2(160, 60)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1wibd"]
+radius = 80.0
+
+[node name="GoldMine" type="StaticBody2D"]
+script = ExtResource("1_kcdxu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4mt2t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 14)
+shape = SubResource("RectangleShape2D_kcdxu")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
+shape = SubResource("CircleShape2D_1wibd")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SimpleSpawner" parent="." instance=ExtResource("3_j53ax")]
+item_to_spawnear = ExtResource("4_j53ax")
+min_spawn_x = -128
+max_spawn_x = 128
+min_spawn_y = 16
+max_spawn_y = 64
+spawn_parent = NodePath("..")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_timer_timeout"]

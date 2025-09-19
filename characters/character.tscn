@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://tdmmysshi46y"]
+
+[ext_resource type="Script" uid="uid://dqgtrkdfirttc" path="res://characters/character.gd" id="1_glpr6"]
+[ext_resource type="PackedScene" uid="uid://pd1lqkmdyms1" path="res://characters/_components/attack.tscn" id="2_3fwhk"]
+[ext_resource type="PackedScene" uid="uid://dkbylfcjjtcyo" path="res://components/health_component.tscn" id="3_mdkfl"]
+
+[node name="Character" type="CharacterBody2D"]
+script = ExtResource("1_glpr6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Attack" parent="." instance=ExtResource("2_3fwhk")]
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_mdkfl")]

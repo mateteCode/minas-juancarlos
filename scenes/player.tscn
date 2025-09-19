@@ -1,9 +1,13 @@
-[gd_scene load_steps=26 format=3 uid="uid://7kp02km1n8k0"]
+[gd_scene load_steps=30 format=3 uid="uid://7kp02km1n8k0"]
 
 [ext_resource type="Texture2D" uid="uid://o6achp0t4mhf" path="res://art/Tiny Swords (Update 010)/Factions/Knights/Troops/Warrior/Blue/Warrior_Blue.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://oxcpl4c22sj3" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://dkbylfcjjtcyo" path="res://components/health_component.tscn" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://wms84uigw26y" path="res://components/inventory.tscn" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://bccm4t048d4wt" path="res://ui/ui_stats.tscn" id="4_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://b0v475gdiu7nj" path="res://ui/pause_menu.tscn" id="5_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://bl4g0cpc2yeix" path="res://ui/game_over.tscn" id="6_fjrip"]
+[ext_resource type="PackedScene" uid="uid://cchi5j2klcx70" path="res://ui/win.tscn" id="7_smehm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -157,6 +161,7 @@ size = Vector2(66.5, 91)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_g2els")
+attack_damage = 45
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_u8vuu")
@@ -191,8 +196,24 @@ show_percentage = false
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
+[node name="UIStats" parent="Camera2D" instance=ExtResource("4_qlg0r")]
+offset_left = -21.0
+offset_top = 354.0
+offset_right = -21.0
+offset_bottom = 354.0
+
+[node name="GameOver" parent="Camera2D" instance=ExtResource("6_fjrip")]
+visible = false
+z_index = 5
+
+[node name="PauseMenu" parent="Camera2D" instance=ExtResource("5_tuyoq")]
+visible = false
+
+[node name="Win" parent="Camera2D" instance=ExtResource("7_smehm")]
+
 [node name="Inventory" parent="." instance=ExtResource("4_dqkch")]
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="AreaAttack" to="." method="_on_area_attack_body_entered"]
 [connection signal="body_exited" from="AreaAttack" to="." method="_on_area_attack_body_exited"]
+[connection signal="death" from="Components/HealthComponent" to="." method="on_death"]

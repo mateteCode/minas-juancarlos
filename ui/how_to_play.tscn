@@ -1,0 +1,281 @@
+[gd_scene load_steps=30 format=3 uid="uid://dpjkmy6kt78jw"]
+
+[ext_resource type="FontFile" uid="uid://dh3nl3ap30ugq" path="res://art/fonts/BLKCHCRY.TTF" id="1_dqhua"]
+[ext_resource type="Script" uid="uid://mlkq4dnotcbp" path="res://ui/how_to_play.gd" id="1_vm1g2"]
+[ext_resource type="Texture2D" uid="uid://d0jo1c5ac8xcj" path="res://art/SimpleKeys/Jumbo/Light/Spritesheets/A.png" id="2_8h64t"]
+[ext_resource type="Texture2D" uid="uid://c6cdxcsfw30xt" path="res://art/SimpleKeys/Jumbo/Light/Spritesheets/S.png" id="3_6oqp7"]
+[ext_resource type="Texture2D" uid="uid://ckoo5kb4hybfm" path="res://art/SimpleKeys/Jumbo/Light/Spritesheets/W.png" id="4_vm1g2"]
+[ext_resource type="Texture2D" uid="uid://cq678047a8f41" path="res://art/SimpleKeys/Jumbo/Light/Spritesheets/D.png" id="5_bj6rj"]
+[ext_resource type="Texture2D" uid="uid://c3jvtnyeopy5m" path="res://art/SimpleKeys/Jumbo/Light/Spritesheets/E.png" id="7_bj6rj"]
+[ext_resource type="PackedScene" uid="uid://cbv7calsgd4qk" path="res://ui/ui_button.tscn" id="8_yxaud"]
+[ext_resource type="Texture2D" uid="uid://cy3nnku7xerfc" path="res://art/SimpleKeys/left-click.png" id="9_bj6rj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxaud"]
+atlas = ExtResource("2_8h64t")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffxps"]
+atlas = ExtResource("2_8h64t")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quckv"]
+atlas = ExtResource("2_8h64t")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ej4u3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxaud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffxps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quckv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcrtx"]
+atlas = ExtResource("3_6oqp7")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5gnd"]
+atlas = ExtResource("3_6oqp7")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ik6j"]
+atlas = ExtResource("3_6oqp7")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c58em"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcrtx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5gnd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ik6j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0k51"]
+atlas = ExtResource("4_vm1g2")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ti7qh"]
+atlas = ExtResource("4_vm1g2")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wemvy"]
+atlas = ExtResource("4_vm1g2")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gk7l7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0k51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ti7qh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wemvy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cbf5g"]
+atlas = ExtResource("5_bj6rj")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2dx4"]
+atlas = ExtResource("5_bj6rj")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_meiai"]
+atlas = ExtResource("5_bj6rj")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3rg4d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cbf5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2dx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meiai")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej4u3"]
+atlas = ExtResource("7_bj6rj")
+region = Rect2(0, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c58em"]
+atlas = ExtResource("7_bj6rj")
+region = Rect2(19, 0, 19, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gk7l7"]
+atlas = ExtResource("7_bj6rj")
+region = Rect2(38, 0, 19, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cbf5g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ej4u3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c58em")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gk7l7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="HowToPlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vm1g2")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -230.5
+offset_top = 50.0
+offset_right = 230.5
+offset_bottom = 126.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_dqhua")
+theme_override_font_sizes/font_size = 60
+text = "HOW TO PLAY"
+
+[node name="MoveKeys" type="Node2D" parent="."]
+position = Vector2(-52, 94)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MoveKeys"]
+position = Vector2(120, 259)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_ej4u3")
+autoplay = "default"
+frame_progress = 0.206022
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="MoveKeys"]
+position = Vector2(217, 259)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_c58em")
+autoplay = "default"
+frame_progress = 0.177616
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="MoveKeys"]
+position = Vector2(217, 168)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_gk7l7")
+autoplay = "default"
+frame_progress = 0.10549
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="MoveKeys"]
+position = Vector2(315, 259)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_3rg4d")
+autoplay = "default"
+frame_progress = 0.153
+
+[node name="Label" type="Label" parent="MoveKeys"]
+offset_left = 143.0
+offset_top = 361.0
+offset_right = 311.0
+offset_bottom = 401.0
+theme_override_font_sizes/font_size = 29
+text = "Movimiento"
+
+[node name="AttackKeys" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AttackKeys"]
+position = Vector2(1042, 302)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_cbf5g")
+autoplay = "default"
+frame_progress = 0.59005
+
+[node name="Label2" type="Label" parent="AttackKeys"]
+offset_left = 798.0
+offset_top = 365.0
+offset_right = 1237.0
+offset_bottom = 663.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 29
+text = "Interacción con la mina de oro. 4 troncos para activarla. Otros 6 para ponerla en producción"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_left = 565.0
+offset_top = 454.0
+offset_right = 733.0
+offset_bottom = 494.0
+theme_override_font_sizes/font_size = 29
+text = "Ataque"
+
+[node name="UIButton" parent="." instance=ExtResource("8_yxaud")]
+layout_mode = 0
+offset_left = 519.0
+offset_top = 579.0
+offset_right = 711.0
+offset_bottom = 643.0
+text = "MAIN MENU"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 393.0
+offset_top = 142.0
+offset_right = 874.0
+offset_bottom = 182.0
+theme_override_font_sizes/font_size = 29
+text = "Objetivo: Obtener 18 sacos de oro."
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(615, 315)
+scale = Vector2(0.330078, 0.313477)
+texture = ExtResource("9_bj6rj")
+
+[connection signal="pressed" from="UIButton" to="." method="_on_ui_button_pressed"]

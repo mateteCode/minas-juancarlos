@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://deks2kx8gqqtn"]
+
+[ext_resource type="Texture2D" uid="uid://cay3y0ptboyl1" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Blue_3Slides.png" id="1_0vdau"]
+[ext_resource type="Texture2D" uid="uid://kqjp41dn3bv0" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Blue_3Slides_Pressed.png" id="2_4trp2"]
+[ext_resource type="Texture2D" uid="uid://bjn0vaheq0qvx" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Hover_3Slides.png" id="3_ulmeb"]
+[ext_resource type="Texture2D" uid="uid://c27l23ykdatgg" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Disable_3Slides.png" id="4_78nn6"]
+[ext_resource type="Script" uid="uid://cyh24ms61ln1q" path="res://ui/ui_button.gd" id="5_y3dp3"]
+[ext_resource type="FontFile" uid="uid://dh3nl3ap30ugq" path="res://art/fonts/BLKCHCRY.TTF" id="6_lcqmr"]
+
+[node name="MainMenuButton" type="TextureButton"]
+offset_right = 40.0
+offset_bottom = 40.0
+tooltip_text = "bnbvnbvnvbnbvbv"
+texture_normal = ExtResource("1_0vdau")
+texture_pressed = ExtResource("2_4trp2")
+texture_hover = ExtResource("3_ulmeb")
+texture_disabled = ExtResource("4_78nn6")
+script = ExtResource("5_y3dp3")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.615
+anchor_right = 0.5
+anchor_bottom = 0.615
+offset_left = -81.0
+offset_top = -33.36
+offset_right = 81.0
+offset_bottom = 5.64
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Text" type="Label" parent="CenterContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_lcqmr")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]

@@ -1,14 +1,15 @@
 extends Node2D
 const ENEMY = preload("res://scenes/enemy.tscn")
-@onready var player = $Player
+@onready var player = $Objects/Player
 @onready var timer_spawn_enemy = $TimerSpawnEnemy
 @export var time_second_spawn_enemy = 5
 
-#TODO: Refactorizarlo para que sea un Object Pooling
+#ww: Refactorizarlo para que sea un Object Pooling
 func _ready():
 	timer_spawn_enemy.timeout.connect(spawn_enemy)
 	timer_spawn_enemy.wait_time = time_second_spawn_enemy
 	#timer_spawn_enemy.start()
+	Audio.play_music("main_theme")
 	
 func spawn_enemy():
 	var enemy = ENEMY.instantiate()

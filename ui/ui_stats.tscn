@@ -1,0 +1,100 @@
+[gd_scene load_steps=7 format=3 uid="uid://bccm4t048d4wt"]
+
+[ext_resource type="Texture2D" uid="uid://bmuydaqcrnmwn" path="res://art/Tiny Swords (Update 010)/UI/Buttons/Button_Hover_9Slides.png" id="1_rgfww"]
+[ext_resource type="Script" uid="uid://bd5d18x35upyt" path="res://ui/ui_stats.gd" id="1_vy7kw"]
+[ext_resource type="Texture2D" uid="uid://13dbpb05kyg6" path="res://art/Tiny Swords (Update 010)/Resources/Resources/W_Idle.png" id="2_aym55"]
+[ext_resource type="FontFile" uid="uid://dh3nl3ap30ugq" path="res://art/fonts/BLKCHCRY.TTF" id="3_aym55"]
+[ext_resource type="Texture2D" uid="uid://cfgvptaoatk0g" path="res://art/Tiny Swords (Update 010)/Resources/Resources/M_Idle_(NoShadow).png" id="4_q46jj"]
+[ext_resource type="Texture2D" uid="uid://crnact03as082" path="res://art/Tiny Swords (Update 010)/Resources/Resources/G_Idle.png" id="5_vy7kw"]
+
+[node name="UIStats" type="Control"]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vy7kw")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -72.0
+offset_right = 682.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.3, 0.3)
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_rgfww")
+
+[node name="Sprite2D" type="Sprite2D" parent="HBoxContainer/TextureRect"]
+position = Vector2(102, 43.3333)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_aym55")
+
+[node name="Label" type="Label" parent="HBoxContainer/TextureRect"]
+layout_mode = 0
+offset_left = 43.3333
+offset_top = -33.3334
+offset_right = 158.333
+offset_bottom = 127.667
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_aym55")
+theme_override_font_sizes/font_size = 128
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_rgfww")
+
+[node name="Sprite2D" type="Sprite2D" parent="HBoxContainer/TextureRect2"]
+position = Vector2(89.3333, 63.3333)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_q46jj")
+
+[node name="Label" type="Label" parent="HBoxContainer/TextureRect2"]
+layout_mode = 0
+offset_left = 43.3333
+offset_top = -33.3334
+offset_right = 158.333
+offset_bottom = 127.667
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_aym55")
+theme_override_font_sizes/font_size = 128
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_rgfww")
+
+[node name="Sprite2D" type="Sprite2D" parent="HBoxContainer/TextureRect3"]
+position = Vector2(86.6667, 63.3333)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("5_vy7kw")
+
+[node name="Label" type="Label" parent="HBoxContainer/TextureRect3"]
+layout_mode = 0
+offset_left = 43.3333
+offset_top = -33.3334
+offset_right = 158.333
+offset_bottom = 127.667
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_aym55")
+theme_override_font_sizes/font_size = 128
+horizontal_alignment = 1
+vertical_alignment = 1

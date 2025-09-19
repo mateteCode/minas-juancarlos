@@ -1,0 +1,155 @@
+[gd_scene load_steps=22 format=3 uid="uid://dlle7ff1ec3tp"]
+
+[ext_resource type="Script" uid="uid://tbe300tbonxq" path="res://interactables/sheep.gd" id="1_fwgvw"]
+[ext_resource type="Texture2D" uid="uid://dlhhtc6yvjs6" path="res://art/Tiny Swords (Update 010)/Resources/Sheep/HappySheep_All.png" id="2_j7slb"]
+[ext_resource type="PackedScene" uid="uid://dkbylfcjjtcyo" path="res://components/health_component.tscn" id="3_p5nvg"]
+[ext_resource type="PackedScene" uid="uid://dhrubvdlvy4e8" path="res://components/spawners/simple_spawner.tscn" id="4_p5nvg"]
+[ext_resource type="PackedScene" uid="uid://cj37ux73gw6gg" path="res://components/collectable/meat.tscn" id="5_p5nvg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b11p1"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k5ug"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfeyw"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eok1i"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5a6s4"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjwjf"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8j8ra"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ent6q"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywmbr"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cx5k7"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vk6i"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_74n3l"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(384, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djmq8"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(512, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4whd3"]
+atlas = ExtResource("2_j7slb")
+region = Rect2(640, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c61al"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b11p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1k5ug")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfeyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eok1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5a6s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjwjf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8j8ra")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ent6q")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywmbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cx5k7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vk6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_74n3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djmq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4whd3")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rysoi"]
+radius = 8.0
+height = 40.0
+
+[node name="Sheep" type="CharacterBody2D"]
+motion_mode = 1
+platform_on_leave = 2
+script = ExtResource("1_fwgvw")
+bounces_to_idle_state = 12
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_c61al")
+animation = &"run"
+frame_progress = 0.579675
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_rysoi")
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_p5nvg")]
+current_health = 150
+max_health = 150
+
+[node name="RunTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="SimpleSpawner" parent="." instance=ExtResource("4_p5nvg")]
+item_to_spawnear = ExtResource("5_p5nvg")
+
+[node name="CrazySpeedTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="hit" from="HealthComponent" to="." method="_on_health_component_hit"]
+[connection signal="timeout" from="RunTimer" to="." method="_on_run_timer_timeout"]
+[connection signal="timeout" from="CrazySpeedTimer" to="." method="_on_crazy_speed_timer_timeout"]

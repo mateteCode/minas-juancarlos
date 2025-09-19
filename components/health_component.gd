@@ -4,7 +4,7 @@ class_name HealthComponent extends Node2D
 @export var current_health := 100
 @export var max_health := 100
 
-signal death
+signal death()
 signal hit
 
 func _ready():

@@ -1,8 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://3mfji1cvfy6j"]
+[gd_scene load_steps=15 format=3 uid="uid://3mfji1cvfy6j"]
 
 [ext_resource type="Script" uid="uid://cyvmq8llqw5wv" path="res://interactables/tree.gd" id="1_7a32u"]
 [ext_resource type="Texture2D" uid="uid://6jvsvsjik0uy" path="res://art/Tiny Swords (Update 010)/Resources/Trees/Tree.png" id="1_pkab4"]
 [ext_resource type="PackedScene" uid="uid://dkbylfcjjtcyo" path="res://components/health_component.tscn" id="3_2b43a"]
+[ext_resource type="PackedScene" uid="uid://dhrubvdlvy4e8" path="res://components/spawners/simple_spawner.tscn" id="4_2b43a"]
+[ext_resource type="PackedScene" uid="uid://6ur2i702hg67" path="res://components/collectable/wood.tscn" id="5_0p7yp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1amkg"]
 atlas = ExtResource("1_pkab4")
@@ -88,6 +90,11 @@ position = Vector2(32, 32)
 shape = SubResource("RectangleShape2D_mvu86")
 
 [node name="HealthComponent" parent="." instance=ExtResource("3_2b43a")]
+
+[node name="SimpleSpawner" parent="." instance=ExtResource("4_2b43a")]
+item_to_spawnear = ExtResource("5_0p7yp")
+max_item = 3
+spawn_parent = NodePath("..")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="death" from="HealthComponent" to="." method="on_death"]

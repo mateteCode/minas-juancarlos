@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3 uid="uid://cd7123p7i1arp"]
+
+[ext_resource type="PackedScene" uid="uid://bdyum6cvfigon" path="res://components/collectable/collectable_component.tscn" id="1_r1u40"]
+[ext_resource type="Texture2D" uid="uid://b3gk0vbebfc6e" path="res://art/Tiny Swords (Update 010)/Resources/Resources/G_Spawn.png" id="2_ajs7t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c36dq"]
+atlas = ExtResource("2_ajs7t")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vj8da"]
+atlas = ExtResource("2_ajs7t")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0y1ak"]
+atlas = ExtResource("2_ajs7t")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d37y1"]
+atlas = ExtResource("2_ajs7t")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfcx2"]
+atlas = ExtResource("2_ajs7t")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox7hb"]
+atlas = ExtResource("2_ajs7t")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqpwa"]
+atlas = ExtResource("2_ajs7t")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r38tn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c36dq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vj8da")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0y1ak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d37y1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfcx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox7hb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqpwa")
+}],
+"loop": false,
+"name": &"spawn",
+"speed": 5.0
+}]
+
+[node name="Gold" instance=ExtResource("1_r1u40")]
+item_name = "gold"
+item_texture = "res://art/Tiny Swords (Update 010)/Resources/Resources/G_Idle.png"
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_r38tn")
+animation = &"spawn"
+autoplay = "spawn"
+frame_progress = 0.112662
