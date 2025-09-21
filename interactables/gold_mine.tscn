@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://bv46wvo6apqjp"]
+[gd_scene load_steps=8 format=3 uid="uid://bv46wvo6apqjp"]
 
 [ext_resource type="Texture2D" uid="uid://bysvt0724iee3" path="res://art/Tiny Swords (Update 010)/Resources/Gold Mine/GoldMine_Destroyed.png" id="1_4mt2t"]
 [ext_resource type="Script" uid="uid://b3k7gmu1ryfmc" path="res://interactables/gold_mine.gd" id="1_kcdxu"]
 [ext_resource type="PackedScene" uid="uid://dhrubvdlvy4e8" path="res://components/spawners/simple_spawner.tscn" id="3_j53ax"]
 [ext_resource type="PackedScene" uid="uid://cd7123p7i1arp" path="res://components/collectable/gold.tscn" id="4_j53ax"]
+[ext_resource type="Script" uid="uid://d1gbjtj0ljhc2" path="res://interactables/dialog_manager.gd" id="6_ut2yf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kcdxu"]
 size = Vector2(160, 60)
@@ -39,6 +40,10 @@ max_spawn_x = 128
 min_spawn_y = 16
 max_spawn_y = 64
 spawn_parent = NodePath("..")
+
+[node name="DialogManager" type="Node2D" parent="."]
+position = Vector2(-1, -75)
+script = ExtResource("6_ut2yf")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
